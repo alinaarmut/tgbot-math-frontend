@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -10,7 +11,7 @@ export class AuthService {
 
   login(username: string, password: string): Observable<{ token: string }> {
     return this.http
-      .post<{ token: string }>('/api/login', { username, password })
+      .post<{ token: string }>(`${environment.apiUrl}/api/login`, { username, password })
       .pipe(tap((res) => localStorage.setItem(this.TOKEN_KEY, res.token)));
   }
 
