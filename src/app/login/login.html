@@ -1,0 +1,39 @@
+<div class="login-wrap">
+  <div class="login-card">
+    <h1 class="login-title">Вход</h1>
+
+    <form class="login-form" (ngSubmit)="submit()">
+      <label class="field">
+        <span class="field-label">Логин</span>
+        <input
+          class="field-input"
+          type="text"
+          [(ngModel)]="username"
+          name="username"
+          autocomplete="username"
+          placeholder="Введите логин"
+        />
+      </label>
+
+      <label class="field">
+        <span class="field-label">Пароль</span>
+        <input
+          class="field-input"
+          type="password"
+          [(ngModel)]="password"
+          name="password"
+          autocomplete="current-password"
+          placeholder="Введите пароль"
+        />
+      </label>
+
+      @if (error()) {
+        <p class="login-error">{{ error() }}</p>
+      }
+
+      <button class="login-btn" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Вход...' : 'Войти' }}
+      </button>
+    </form>
+  </div>
+</div>

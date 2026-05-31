@@ -1,0 +1,7 @@
+{
+  "/api": {
+    "target": "https://tg-bot-math.onrender.com/",
+    "secure": false,
+    "changeOrigin": true
+  }
+}
